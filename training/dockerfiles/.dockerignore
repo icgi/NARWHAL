@@ -1,0 +1,17 @@
+data/
+PIT_tiles/
+.venv/
+*.pyc
+*.pyo
+__pycache__/
+*.pyd
+*.pdb
+*.egg-info/
+*.eggs/
+*.whl
+*.zip
+*.tar.gz
+*.tar.bz2
+*.tar.xz        
+checkpoints/
+imgs/

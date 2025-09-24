@@ -1,0 +1,22 @@
+version: '3'
+services:
+  REG2025:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: reg2025-training:v1
+    ulimits:
+      memlock: -1
+      stack: 67108864
+    environment:
+      - QT_QPA_PLATFORM=offscreen
+      - TQDM_DISABLE=1  # disable TQDM for logging
+    volumes:
+      - ../:/REG2025/:rw
+      - ../../output:/REG2025/output:rw
+      - ../../examples:/REG2025/examples:ro
+    ipc: host  
+    stdin_open: true  
+    tty: true
+    working_dir: /REG2025
+    network_mode: host

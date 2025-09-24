@@ -1,0 +1,26 @@
+version: '3'
+services:
+  pyramid:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: reg2025-pyramid:v1
+    working_dir: /REG2025
+    stdin_open: true
+    tty: true
+    ipc: host
+    shm_size: 2g
+    network_mode: host
+    ports:
+      - 8888:8888
+      - 6379:6379
+      - 10001:10001
+      - 8265:8265
+    ulimits:
+      memlock: -1
+      stack: 67108864
+    volumes:
+      - /media:/media
+      - ../:/REG2025
+      - ../../examples:/REG2025/examples
+      - ../../output:/REG2025/output

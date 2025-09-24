@@ -1,0 +1,68 @@
+defaults:
+- _self_
+- app_cfg
+
+training:
+  epochs: 200
+  bag_size: 1024
+  batch_size: 16
+  train_data_part: 0.75 #How much of the data to use for training. If 1, 10% of training data is used for testing
+  precision: fp16 #Set to "fp16" for AMP training, "fp32" for full precision
+  start_lr: 4e-5
+  seed: 42 #Random seed for reproducibility
+  max_grad_norm: 10
+  weight_decay: 1e-4 #Weight decay for AdamW optimizer
+
+model:
+  train_device: "cuda:6"
+  eval_device: "cuda:7"
+  num_channels: 256 #Note, this is multiplied by number of attention heads
+  embed_dim: 128 #Embedding dimension for the transformer
+  ff_dim: 128 #Feed-forward dimension for the transformer
+  num_blocks: 4 #Number of blocks in the transformer
+  num_layers_transformer: 4 #Number of transformer layers
+  num_heads_transformer: 4
+  num_attention_heads_abmil: 4
+  num_layers_abmil: 3
+  dropout_abmil: 0.5
+  slide_feature_encoder_dim: 1024 #Dimension of the slide feature encoder intermediate size
+  trainable_pos_emb: true
+  model_checkpoint: !!null #Path to a pre-trained model checkpoint to load
+  
+
+data:
+  data_suffix: ".h5"
+  max_num_datapoints: !!null
+  train_json_path: "PATH_TO_TRAIN_JSON.json"
+  train_data_path: "PATH_TO_H_OPTIMUS_1_FEATURES"
+  experiment_path: "PATH_TO_EXPERIMENT_OUTPUT"
+  experiment_name: ""
+  site_count_threshold: 10 #Minimum number of samples per site to include in training
+  extraction_count_threshold: 10 #Minimum number of samples per extraction method to include in training
+  normalize: true #If the data should be normalized
+  mean: [0.9505, 0.9375, 0.9510] #Mean values for normalization
+  std: [0.0762, 0.1088, 0.0727] #Standard deviation values for normalization
+
+dataloader:
+  num_workers: 16 #Number of workers for data loading
+  pin_memory: false #If the data should be pinned in memory
+  drop_last: false #If the last batch should be dropped if it is smaller than batch size
+  prefetch_factor: 2 #Number of batches to prefetch
+
+text:
+  pad_idx: 0 #Index of the pad token in the vocabulary
+  sos_idx: 1 #Index of the start of sequence token in the vocabulary
+  eos_idx: 2 #Index of the end of sequence token in the vocabulary
+  n_gram: 10
+
+other: 
+  dry_run: false #If it should save anything at all
+  verbose: false #If it should print out information during training
+  disable_TQDM: true
+
+eval:
+  run_text: true
+  run_embedding: true
+  save_json: true
+  eval_rate: 50
+  test_data_path: !!null

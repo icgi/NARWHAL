@@ -1,0 +1,33 @@
+version: '3'
+services:
+  hopt1:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: reg2025-feature-extraction:v1
+    working_dir: /REG2025
+    stdin_open: true
+    tty: true
+    ipc: host
+    shm_size: 2g
+    network_mode: host
+    ports:
+      - 8888:8888
+      - 6379:6379
+      - 10001:10001
+      - 8265:8265
+    ulimits:
+      memlock: -1
+      stack: 67108864
+    environment:
+      - NVIDIA_VISIBLE_DEVICES=${SLURM_STEP_GPUS:-all}
+      - HF_TOKEN=${HF_TOKEN}
+    volumes:
+      - /media:/media
+      - ../jobs:/REG2025/jobs
+      - ../filelists:/REG2025/filelists
+      - ../scripts:/REG2025/scripts
+      - ../cache/torch:/root/.cache/torch
+      - ../cache/huggingface:/root/.cache/huggingface
+      - ../cache/trident:/root/.cache/trident
+      - ../../output/:/REG2025/output
